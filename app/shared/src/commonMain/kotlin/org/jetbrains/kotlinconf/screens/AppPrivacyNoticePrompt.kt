@@ -23,6 +23,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
@@ -136,6 +137,7 @@ fun AppPrivacyNoticePrompt(
                     )
                     Text(
                         stringResource(Res.string.privacy_notice_title),
+                        modifier = Modifier.testTag("privacy_notice_title"),
                         style = KotlinConfTheme.typography.h1
                     )
                     Text(
@@ -161,12 +163,13 @@ fun AppPrivacyNoticePrompt(
             Button(
                 label = stringResource(Res.string.privacy_notice_reject),
                 onClick = { onRejectNotice() },
+                modifier = Modifier.testTag("privacy_notice_reject"),
                 enabled = noticeState !is PrivacyNoticeState.Loading,
             )
             Button(
                 label = stringResource(Res.string.privacy_notice_accept),
                 onClick = { viewModel.acceptPrivacyNotice(confirmationRequired) },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).testTag("privacy_notice_accept"),
                 primary = true,
                 enabled = noticeState !is PrivacyNoticeState.Loading,
             )
