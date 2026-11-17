@@ -52,7 +52,6 @@ dependencyResolutionManagement {
         mavenCentral {
             content { excludeVersionByRegex(".*", ".*", ".*[-+]dev.*") }
         }
-        maven("https://maven.pkg.jetbrains.space/public/p/ktor/eap")
         maven("https://packages.jetbrains.team/maven/p/firework/dev")
         maven("https://packages.jetbrains.team/maven/p/cmp/dev")
         maven("https://packages.jetbrains.team/maven/p/kt/dev")
