@@ -16,6 +16,7 @@ import org.jetbrains.kotlinconf.ui.initCoil
 import org.jetbrains.kotlinconf.utils.Logger
 import org.jetbrains.kotlinconf.web.generated.resources.NotoColorEmoji
 import org.jetbrains.kotlinconf.web.generated.resources.Res
+import setupWebA11y
 import kotlin.js.ExperimentalWasmJsInterop
 
 external object Window {
@@ -43,7 +44,7 @@ fun main() {
     )
 
     @OptIn(ExperimentalComposeUiApi::class)
-    ComposeViewport {
+    ComposeViewport(configure = { setupWebA11y() }) {
         @OptIn(ExperimentalResourceApi::class)
         val emojiFont = preloadFont(Res.font.NotoColorEmoji).value
         val fontFamilyResolver = LocalFontFamilyResolver.current
