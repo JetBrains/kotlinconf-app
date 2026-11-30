@@ -30,7 +30,13 @@ dependencies {
 
 android {
     namespace = "com.jetbrains.kotlinconf"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    libs.versions.android.compileSdk.get().split(".").let {
+        compileSdk {
+            version = release(it[0].toInt()) {
+                minorApiLevel = it[1].toInt()
+            }
+        }
+    }
 
     defaultConfig {
         applicationId = "com.jetbrains.kotlinconf"

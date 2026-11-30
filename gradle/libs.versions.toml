@@ -1,7 +1,7 @@
 [versions]
 aboutlibraries = "13.2.1"
-agp = "9.1.0"
-android-compileSdk = "37"
+agp = "9.4.0"
+android-compileSdk = "37.2"
 android-minSdk = "28"
 android-svg = "1.4"
 android-targetSdk = "37"

@@ -16,7 +16,13 @@ kotlin {
 
     android {
         namespace = "com.jetbrains.kotlinconf.ui"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        libs.versions.android.compileSdk.get().split(".").let {
+            compileSdk {
+                version = release(it[0].toInt()) {
+                    minorApiLevel = it[1].toInt()
+                }
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
         compilerOptions.jvmTarget = JvmTarget.JVM_11
         androidResources.enable = true
