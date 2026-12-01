@@ -9,8 +9,6 @@ import org.jetbrains.kotlinconf.di.WebAppGraph
 import org.jetbrains.kotlinconf.flags.Flags
 import org.jetbrains.kotlinconf.ui.initCoil
 import org.jetbrains.kotlinconf.utils.Logger
-import org.jetbrains.kotlinconf.web.generated.resources.NotoColorEmoji
-import org.jetbrains.kotlinconf.web.generated.resources.Res
 import setupWebA11y
 import kotlin.js.ExperimentalWasmJsInterop
 
