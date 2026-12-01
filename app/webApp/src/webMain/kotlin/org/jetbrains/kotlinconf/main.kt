@@ -2,14 +2,9 @@
 
 package org.jetbrains.kotlinconf
 
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.ExperimentalComposeUiApi
-import androidx.compose.ui.platform.LocalFontFamilyResolver
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.window.ComposeViewport
 import dev.zacsweers.metro.createGraphFactory
-import org.jetbrains.compose.resources.ExperimentalResourceApi
-import org.jetbrains.compose.resources.preloadFont
 import org.jetbrains.kotlinconf.di.WebAppGraph
 import org.jetbrains.kotlinconf.flags.Flags
 import org.jetbrains.kotlinconf.ui.initCoil
@@ -45,15 +40,6 @@ fun main() {
 
     @OptIn(ExperimentalComposeUiApi::class)
     ComposeViewport(configure = { setupWebA11y() }) {
-        @OptIn(ExperimentalResourceApi::class)
-        val emojiFont = preloadFont(Res.font.NotoColorEmoji).value
-        val fontFamilyResolver = LocalFontFamilyResolver.current
-        LaunchedEffect(fontFamilyResolver, emojiFont) {
-            if (emojiFont != null) {
-                fontFamilyResolver.preload(FontFamily(listOf(emojiFont)))
-            }
-        }
-
         App(appGraph)
     }
 }

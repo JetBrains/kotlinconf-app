@@ -30,11 +30,9 @@ dependencies {
 
 android {
     namespace = "com.jetbrains.kotlinconf"
-    libs.versions.android.compileSdk.get().split(".").let {
-        compileSdk {
-            version = release(it[0].toInt()) {
-                minorApiLevel = it[1].toInt()
-            }
+    compileSdk {
+        version = release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
         }
     }
 

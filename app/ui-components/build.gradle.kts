@@ -16,11 +16,9 @@ kotlin {
 
     android {
         namespace = "com.jetbrains.kotlinconf.ui"
-        libs.versions.android.compileSdk.get().split(".").let {
-            compileSdk {
-                version = release(it[0].toInt()) {
-                    minorApiLevel = it[1].toInt()
-                }
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
             }
         }
         minSdk = libs.versions.android.minSdk.get().toInt()
@@ -59,7 +57,7 @@ kotlin {
             implementation(libs.multiplatform.markdown.renderer)
         }
 
-        val nonAndroidMain by creating {
+        val nonAndroidMain = create("nonAndroidMain") {
             dependsOn(commonMain.get())
         }
         configure(listOf(iosMain, jvmMain, webMain)) {

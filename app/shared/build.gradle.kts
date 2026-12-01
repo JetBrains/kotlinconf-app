@@ -24,11 +24,9 @@ kotlin {
 
     android {
         namespace = "org.jetbrains.kotlinconf"
-        libs.versions.android.compileSdk.get().split(".").let {
-            compileSdk {
-                version = release(it[0].toInt()) {
-                    minorApiLevel = it[1].toInt()
-                }
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
             }
         }
         minSdk = libs.versions.android.minSdk.get().toInt()
@@ -89,7 +87,8 @@ kotlin {
             implementation(libs.settings.observable)
             implementation(libs.settings.coroutines)
 
-            api(libs.kmpnotifier)
+            api(libs.kmpnotifier.local)
+            api(libs.kmpnotifier.push.firebase)
 
             implementation(libs.doistx.normalize)
         }
@@ -105,14 +104,14 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)
         }
 
-        val nonAndroidMain by creating {
+        val nonAndroidMain = create("nonAndroidMain") {
             dependsOn(commonMain.get())
         }
         configure(listOf(iosMain, jvmMain, webMain)) {
             get().dependsOn(nonAndroidMain)
         }
 
-        val nonWebMain by creating {
+        val nonWebMain = create("nonWebMain") {
             dependsOn(commonMain.get())
             dependencies {
                 implementation(libs.okio)
@@ -142,7 +141,7 @@ kotlin {
         webMain.dependencies {
             implementation(libs.ktor.client.js)
             implementation(libs.nav3.browser)
-            implementation(npm("@js-joda/timezone", "2.22.0"))
+            npm("@js-joda/timezone", "3.2.1")
             implementation(libs.kotlin.browser)
         }
     }

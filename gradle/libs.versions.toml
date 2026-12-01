@@ -1,40 +1,41 @@
 [versions]
-aboutlibraries = "13.2.1"
+aboutlibraries = "15.3.0"
 agp = "9.4.0"
-android-compileSdk = "37.2"
+android-compileSdk = "37"
+android-compileSdkMinor = "2"
 android-minSdk = "28"
 android-svg = "1.4"
 android-targetSdk = "37"
 androidx-activity = "1.13.0"
 androidx-core-splashscreen = "1.2.0"
 androidx-lifecycle = "2.11.0"
-androidx-navigation3 = "1.2.0-rc01"
+androidx-navigation3 = "1.2.0"
 androidx-preference = "1.2.1"
-coil = "3.5.0"
-compose-multiplatform = "1.12.2"
-doistx-normalize = "1.3.3"
+coil = "3.6.3"
+compose-multiplatform = "1.13.0-beta02"
+doistx-normalize = "1.4.0"
 exposed = "1.0.0"
-google-services = "4.4.4"
+google-services = "4.5.0"
 h2 = "2.3.232"
 hikaricp = "7.0.2"
 jib = "3.4.5"
 junit = "4.13.2"
-kmpnotifier = "1.6.1"
+kmpnotifier = "2.0.2"
 koin = "4.2.2"
 kotlin = "2.4.21"
-kotlin-browser = "2026.3.3"
+kotlin-browser = "2026.11.1"
 kotlinx-coroutines = "1.11.0"
 kotlinx-datetime = "0.8.0"
-kotlinx-serialization = "1.11.0"
-ktor = "3.5.2"
+kotlinx-serialization = "1.12.0"
+ktor = "3.6.1"
 logback-classic = "1.5.24"
-markdown = "0.39.2"
-metro = "1.4.5"
+markdown = "0.46.0"
+metro = "1.5.2"
 multiplatform-settings = "1.3.0"
 nav3-browser = "1.1.0"
-okio = "3.16.4"
+okio = "3.18.2"
 postgresql = "42.7.8"
-slf4j-nop = "2.0.17"
+slf4j-nop = "2.0.20"
 
 [libraries]
 aboutlibraries-core = { module = "com.mikepenz:aboutlibraries-core", version.ref = "aboutlibraries" }
@@ -64,7 +65,8 @@ exposed-jdbc = { module = "org.jetbrains.exposed:exposed-jdbc", version.ref = "e
 h2 = { module = "com.h2database:h2", version.ref = "h2" }
 hikaricp = { module = "com.zaxxer:HikariCP", version.ref = "hikaricp" }
 junit = { module = "junit:junit", version.ref = "junit" }
-kmpnotifier = { module = "io.github.mirzemehdi:kmpnotifier", version.ref = "kmpnotifier" }
+kmpnotifier-local = { module = "io.github.mirzemehdi:kmpnotifier-local", version.ref = "kmpnotifier" }
+kmpnotifier-push-firebase = { module = "io.github.mirzemehdi:kmpnotifier-push-firebase", version.ref = "kmpnotifier" }
 koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
 koin-ktor = { module = "io.insert-koin:koin-ktor", version.ref = "koin" }
 koin-slf4j = { module = "io.insert-koin:koin-logger-slf4j", version.ref = "koin" }
