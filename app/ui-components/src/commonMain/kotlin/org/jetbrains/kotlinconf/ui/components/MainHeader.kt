@@ -14,6 +14,9 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -41,8 +44,7 @@ import org.jetbrains.kotlinconf.ui.utils.ComponentPreview
 
 @Composable
 fun MainHeaderSearchBar(
-    searchValue: String,
-    onSearchValueChange: (String) -> Unit,
+    textFieldState: TextFieldState,
     onClear: () -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
@@ -59,7 +61,7 @@ fun MainHeaderSearchBar(
             icon = UiRes.drawable.arrow_left_24,
             onClick = {
                 onClose()
-                onSearchValueChange("")
+                textFieldState.clearText()
             },
             contentDescription = stringResource(UiRes.string.main_header_back),
         )
@@ -74,22 +76,21 @@ fun MainHeaderSearchBar(
         }
 
         SearchInput(
-            searchValue = searchValue,
-            onSearchValueChange = onSearchValueChange,
+            textFieldState = textFieldState,
             hint = stringResource(UiRes.string.main_header_search_hint),
             focusRequester = focusRequester,
             modifier = Modifier.weight(1f).fillMaxHeight(),
         )
 
         AnimatedVisibility(
-            visible = searchValue.isNotEmpty() || hasAdditionalInputs,
+            visible = textFieldState.text.isNotEmpty() || hasAdditionalInputs,
             enter = fadeIn(tween(200)),
             exit = fadeOut(tween(100)),
         ) {
             TopMenuButton(
                 icon = UiRes.drawable.close_24,
                 onClick = {
-                    onSearchValueChange("")
+                    textFieldState.clearText()
                     onClear()
                     focusRequester.requestFocus()
                 },
@@ -164,7 +165,7 @@ private fun MainHeaderSchedulePreview() {
     // Example with Now button, bookmark and search action
     var nowState by remember { mutableStateOf(NowButtonState.Before) }
     var state by remember { mutableStateOf(MainHeaderContainerState.Title) }
-    var search by remember { mutableStateOf("") }
+    val search = rememberTextFieldState()
     var bookmarkFilter by remember { mutableStateOf(false) }
     MainHeaderContainer(
         state = state,
@@ -201,8 +202,7 @@ private fun MainHeaderSchedulePreview() {
         },
         searchContent = {
             MainHeaderSearchBar(
-                searchValue = search,
-                onSearchValueChange = { search = it },
+                textFieldState = search,
                 onClose = { state = MainHeaderContainerState.Title },
                 onClear = {},
                 hasAdditionalInputs = bookmarkFilter,
@@ -215,7 +215,7 @@ private fun MainHeaderSchedulePreview() {
 @Composable
 private fun MainHeaderSpeakerPreview() {
     var state by remember { mutableStateOf(MainHeaderContainerState.Title) }
-    var search by remember { mutableStateOf("") }
+    val search = rememberTextFieldState()
     MainHeaderContainer(
         state = state,
         titleContent = {
@@ -232,8 +232,7 @@ private fun MainHeaderSpeakerPreview() {
         },
         searchContent = {
             MainHeaderSearchBar(
-                searchValue = search,
-                onSearchValueChange = { search = it },
+                textFieldState = search,
                 onClose = { state = MainHeaderContainerState.Title },
                 onClear = {},
                 hasAdditionalInputs = false,
@@ -246,14 +245,13 @@ private fun MainHeaderSpeakerPreview() {
 @Composable
 private fun MainHeaderSearchStatePreview() {
     var state by remember { mutableStateOf(MainHeaderContainerState.Search) }
-    var search by remember { mutableStateOf("") }
+    val search = rememberTextFieldState()
     MainHeaderContainer(
         state = state,
         titleContent = {},
         searchContent = {
             MainHeaderSearchBar(
-                searchValue = search,
-                onSearchValueChange = { search = it },
+                textFieldState = search,
                 onClose = { state = MainHeaderContainerState.Title },
                 onClear = {},
                 hasAdditionalInputs = false,

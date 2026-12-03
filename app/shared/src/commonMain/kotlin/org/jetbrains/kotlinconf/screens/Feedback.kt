@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -253,7 +255,7 @@ private fun FeedbackFormSection(
             }
         }
 
-        var feedbackText by rememberSaveable { mutableStateOf("") }
+        val feedbackTextState = rememberTextFieldState()
         val hapticFeedback = LocalHapticFeedback.current
 
         val notificationBar = LocalNotificationBar.current
@@ -264,21 +266,20 @@ private fun FeedbackFormSection(
             if (feedbackSent) {
                 notificationBar.show(feedbackSentMessage)
                 viewModel.onFeedbackSentHandled()
-                feedbackText = ""
+                feedbackTextState.clearText()
             }
         }
 
         FeedbackForm(
-            feedbackText = feedbackText,
-            onFeedbackTextChange = { feedbackText = it },
+            feedbackTextState = feedbackTextState,
             emotion = selectedEmotion,
-            onSubmit = { _, _ ->
+            onSubmit = { _, comment ->
                 hapticFeedback.performHapticFeedback(HapticFeedbackType.Confirm)
-                viewModel.submitFeedbackWithComment(feedbackText)
+                viewModel.submitFeedbackWithComment(comment)
             },
             onSkip = {
                 viewModel.skipComment()
-                feedbackText = ""
+                feedbackTextState.clearText()
             },
             past = past,
             bringIntoViewRequester = bringIntoViewRequester,

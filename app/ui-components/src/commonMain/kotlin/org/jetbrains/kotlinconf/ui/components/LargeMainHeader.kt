@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,15 +58,9 @@ private fun LargeMainHeaderPreview() {
                 onToggle = { }
             )
 
-            var searchValue by remember { mutableStateOf("") }
             LargeSearchBar(
-                searchValue = searchValue,
-                onSearchValueChange = {
-                    searchValue = it
-                },
-                onClear = {
-                    searchValue = ""
-                },
+                textFieldState = rememberTextFieldState(),
+                onClear = {},
                 modifier = Modifier.width(370.dp),
             )
 

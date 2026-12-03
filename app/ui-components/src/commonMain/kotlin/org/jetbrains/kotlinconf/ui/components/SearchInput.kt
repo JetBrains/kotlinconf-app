@@ -7,6 +7,9 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -19,8 +22,7 @@ import org.jetbrains.kotlinconf.ui.utils.ComponentPreview
 
 @Composable
 internal fun SearchInput(
-    searchValue: String,
-    onSearchValueChange: (String) -> Unit,
+    textFieldState: TextFieldState,
     hint: String,
     focusRequester: FocusRequester,
     modifier: Modifier = Modifier,
@@ -31,19 +33,18 @@ internal fun SearchInput(
         contentAlignment = Alignment.CenterStart,
     ) {
         BasicTextField(
-            value = searchValue,
-            onValueChange = { onSearchValueChange(it) },
+            state = textFieldState,
             modifier = Modifier
                 .fillMaxWidth()
                 .focusRequester(focusRequester),
             interactionSource = interactionSource,
-            singleLine = true,
+            lineLimits = TextFieldLineLimits.SingleLine,
             textStyle = KotlinConfTheme.typography.text1
                 .copy(color = KotlinConfTheme.colors.primaryText),
             cursorBrush = SolidColor(KotlinConfTheme.colors.primaryText),
         )
         androidx.compose.animation.AnimatedVisibility(
-            searchValue.isEmpty(),
+            textFieldState.text.isEmpty(),
             enter = fadeIn(tween(10)),
             exit = fadeOut(tween(10)),
         ) {
@@ -60,8 +61,7 @@ internal fun SearchInput(
 @Composable
 private fun SearchInputEmptyPreview() {
     SearchInput(
-        searchValue = "",
-        onSearchValueChange = {},
+        textFieldState = rememberTextFieldState(),
         hint = "Search...",
         focusRequester = remember { FocusRequester() },
     )
@@ -71,8 +71,7 @@ private fun SearchInputEmptyPreview() {
 @Composable
 private fun SearchInputWithTextPreview() {
     SearchInput(
-        searchValue = "Kotlin",
-        onSearchValueChange = {},
+        textFieldState = rememberTextFieldState("Kotlin"),
         hint = "Search...",
         focusRequester = remember { FocusRequester() },
     )
