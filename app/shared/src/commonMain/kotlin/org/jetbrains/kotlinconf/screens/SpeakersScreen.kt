@@ -10,6 +10,8 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -57,7 +59,8 @@ fun SpeakersScreen(
     viewModel: SpeakersViewModel = metroViewModel(),
 ) {
     var searchState by rememberSaveable { mutableStateOf(MainHeaderContainerState.Title) }
-    var searchText by rememberSaveable { mutableStateOf("") }
+    val searchTextState = rememberTextFieldState()
+    val searchText = searchTextState.text.toString()
 
     val uiState = viewModel.speakers.collectAsStateWithLifecycle().value
 
@@ -99,18 +102,19 @@ fun SpeakersScreen(
                     isBackEnabled = true,
                     onBackCompleted = {
                         searchState = MainHeaderContainerState.Title
-                        searchText = ""
+                        searchTextState.clearText()
                     },
                 )
 
                 MainHeaderSearchBar(
-                    searchValue = searchText,
-                    onSearchValueChange = { searchText = it },
+                    textFieldState = searchTextState,
                     onClose = {
                         searchState = MainHeaderContainerState.Title
-                        searchText = ""
+                        searchTextState.clearText()
                     },
-                    onClear = { searchText = "" },
+                    onClear = {
+                        // Not required here, as the search bar already clears the text state
+                    },
                 )
             }
         )

@@ -329,7 +329,7 @@ private fun Map(
         Modifier
     } else {
         Modifier
-            .transformable(rememberTransformableState { zoomChange, panChange, _ ->
+            .transformable(rememberTransformableState { _, zoomChange, panChange, _ ->
                 scope.launch {
                     state.scale.snapTo((state.scale.value * zoomChange).coerceIn(zoomRange))
                     state.offsetX.snapTo(

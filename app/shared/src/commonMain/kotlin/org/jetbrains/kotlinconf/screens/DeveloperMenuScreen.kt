@@ -23,14 +23,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.kotlinconf.LocalAppGraph
@@ -49,6 +50,7 @@ import org.jetbrains.kotlinconf.ui.generated.resources.main_header_back
 import org.jetbrains.kotlinconf.ui.theme.KotlinConfTheme
 import org.jetbrains.kotlinconf.utils.LogExporter
 import org.jetbrains.kotlinconf.utils.bottomInsetPadding
+import org.jetbrains.kotlinconf.utils.plainTextClipEntry
 import org.jetbrains.kotlinconf.utils.plus
 import org.jetbrains.kotlinconf.utils.topInsetPadding
 import kotlin.time.Duration.Companion.seconds
@@ -148,12 +150,13 @@ fun DeveloperMenuScreen(
                         onToggle = { flags = flags.copy(debugLogging = it) }
                     )
                     val logExporter = appGraph.logger as? LogExporter
-                    val clipboardManager = LocalClipboardManager.current
+                    val clipboard = LocalClipboard.current
+                    val scope = rememberCoroutineScope()
                     Button(
                         label = "Copy logs to clipboard",
                         onClick = {
                             logExporter?.getAllLogs()?.let {
-                                clipboardManager.setText(AnnotatedString(it))
+                                scope.launch { clipboard.setClipEntry(plainTextClipEntry(it)) }
                             }
                         },
                         modifier = Modifier.align(Alignment.CenterHorizontally),

@@ -24,11 +24,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -62,8 +61,7 @@ import org.jetbrains.kotlinconf.ui.utils.ComponentPreview
 
 @Composable
 fun FeedbackForm(
-    feedbackText: String,
-    onFeedbackTextChange: (String) -> Unit,
+    feedbackTextState: TextFieldState,
     emotion: Emotion,
     onSubmit: (emotion: Emotion, comment: String) -> Unit,
     onSkip: () -> Unit,
@@ -91,13 +89,12 @@ fun FeedbackForm(
 
     Column(modifier.fillMaxWidth().onKeyEvent { true }) {
         BasicTextField(
-            value = feedbackText,
-            onValueChange = onFeedbackTextChange,
+            state = feedbackTextState,
             interactionSource = interactionSource,
             textStyle = KotlinConfTheme.typography.text1
                 .copy(color = KotlinConfTheme.colors.primaryText),
             cursorBrush = SolidColor(KotlinConfTheme.colors.primaryText),
-            decorationBox = { innerTextField ->
+            decorator = { innerTextField ->
                 Box(
                     Modifier
                         .drawWithContent {
@@ -143,7 +140,7 @@ fun FeedbackForm(
                 ) {
                     innerTextField()
                     androidx.compose.animation.AnimatedVisibility(
-                        feedbackText.isEmpty(),
+                        feedbackTextState.text.isEmpty(),
                         enter = fadeIn(tween(10)),
                         exit = fadeOut(tween(10)),
                     ) {
@@ -175,9 +172,9 @@ fun FeedbackForm(
                 label = stringResource(UiRes.string.feedback_form_send),
                 icon = UiRes.drawable.arrow_right_24,
                 size = ActionSize.Large,
-                enabled = feedbackText.isNotEmpty(),
+                enabled = feedbackTextState.text.isNotEmpty(),
                 onClick = {
-                    onSubmit(emotion, feedbackText)
+                    onSubmit(emotion, feedbackTextState.text.toString())
                 },
             )
         }
@@ -296,6 +293,6 @@ private class FeedbackFormPreviewParameterProvider :
 private fun FeedbackFormPreview(
     @PreviewParameter(FeedbackFormPreviewParameterProvider::class) params: FeedbackFormPreviewParams,
 ) {
-    var text by remember(params.text) { mutableStateOf(params.text) }
-    FeedbackForm(text, { text = it }, params.emotion, { _, _ -> }, {}, past = false, bringIntoViewRequester = BringIntoViewRequester())
+    val textState = remember(params.text) { TextFieldState(params.text) }
+    FeedbackForm(textState, params.emotion, { _, _ -> }, {}, past = false, bringIntoViewRequester = BringIntoViewRequester())
 }

@@ -15,6 +15,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -42,8 +45,7 @@ import org.jetbrains.kotlinconf.ui.utils.ComponentPreview
 
 @Composable
 fun LargeSearchBar(
-    searchValue: String,
-    onSearchValueChange: (String) -> Unit,
+    textFieldState: TextFieldState,
     onClear: () -> Unit,
     modifier: Modifier = Modifier,
     hasAdditionalInputs: Boolean = false,
@@ -93,8 +95,7 @@ fun LargeSearchBar(
         }
 
         SearchInput(
-            searchValue = searchValue,
-            onSearchValueChange = onSearchValueChange,
+            textFieldState = textFieldState,
             hint = hint,
             focusRequester = focusRequester,
             modifier = Modifier.weight(1f),
@@ -102,14 +103,14 @@ fun LargeSearchBar(
         )
 
         AnimatedVisibility(
-            visible = searchValue.isNotEmpty() || hasAdditionalInputs,
+            visible = textFieldState.text.isNotEmpty() || hasAdditionalInputs,
             enter = fadeIn(tween(200)),
             exit = fadeOut(tween(100)),
         ) {
             TopMenuButton(
                 icon = UiRes.drawable.close_24,
                 onClick = {
-                    onSearchValueChange("")
+                    textFieldState.clearText()
                     onClear()
                     focusRequester.requestFocus()
                 },
@@ -131,19 +132,16 @@ private fun LargeSearchBarPreview(
     @PreviewParameter(SearchValueProvider::class) searchValue: String,
 ) {
     LargeSearchBar(
-        searchValue = searchValue,
-        onSearchValueChange = {},
+        textFieldState = rememberTextFieldState(searchValue),
         onClear = {},
     )
     LargeSearchBar(
-        searchValue = searchValue,
-        onSearchValueChange = {},
+        textFieldState = rememberTextFieldState(searchValue),
         onClear = {},
         interactionSource = PreviewInteractionSource.Hovered,
     )
     LargeSearchBar(
-        searchValue = searchValue,
-        onSearchValueChange = {},
+        textFieldState = rememberTextFieldState(searchValue),
         onClear = {},
         interactionSource = PreviewInteractionSource.Focused,
     )

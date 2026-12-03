@@ -16,19 +16,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.jetbrains.kotlinconf.LocalAppGraph
@@ -53,6 +54,7 @@ import org.jetbrains.kotlinconf.ui.components.PageMenuItem
 import org.jetbrains.kotlinconf.ui.components.Text
 import org.jetbrains.kotlinconf.ui.theme.KotlinConfTheme
 import org.jetbrains.kotlinconf.utils.getStoreUrl
+import org.jetbrains.kotlinconf.utils.plainTextClipEntry
 import org.jetbrains.kotlinconf.utils.topInsetPadding
 
 @Composable
@@ -98,7 +100,8 @@ fun AboutAppScreen(
 
             Spacer(Modifier.height(8.dp))
 
-            val clipboardManager = LocalClipboardManager.current
+            val clipboard = LocalClipboard.current
+            val scope = rememberCoroutineScope()
             val appVersion = stringResource(resource = Res.string.app_version)
             var tapCount by remember { mutableStateOf(0) }
             Text(
@@ -109,7 +112,7 @@ fun AboutAppScreen(
                     .align(Alignment.CenterHorizontally)
                     .clip(KotlinConfTheme.shapes.roundedCornerMd)
                     .clickable {
-                        clipboardManager.setText(AnnotatedString(appVersion))
+                        scope.launch { clipboard.setClipEntry(plainTextClipEntry(appVersion)) }
 
                         tapCount++
                         if (tapCount >= 5) {
