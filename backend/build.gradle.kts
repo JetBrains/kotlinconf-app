@@ -1,5 +1,6 @@
 import com.google.cloud.tools.jib.gradle.JibTask
 import org.gradle.language.jvm.tasks.ProcessResources
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 
 plugins {
     alias(libs.plugins.kotlinJvm)
@@ -61,6 +62,7 @@ dependencies {
     testImplementation(libs.kotlin.test)
 }
 
+@OptIn(ExperimentalKotlinGradlePluginApi::class)
 powerAssert {
     functions = listOf(
         "kotlin.test.assertTrue",
