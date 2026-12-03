@@ -8,7 +8,7 @@ plugins {
 kotlin {
     dependencies {
         implementation(project(":app:shared"))
-        implementation(compose.desktop.currentOs)
+        implementation(libs.compose.foundation)
         implementation(libs.compose.components.resources)
         implementation(libs.kotlinx.coroutines.swing)
     }

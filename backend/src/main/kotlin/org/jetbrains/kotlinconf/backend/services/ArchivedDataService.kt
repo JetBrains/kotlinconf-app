@@ -28,7 +28,7 @@ class ArchivedDataService(
                 continue
             }
             try {
-                json.decodeFromString<Conference>(data.decodeToString())
+                val _ = json.decodeFromString<Conference>(data.decodeToString())
                 log.info("Archived data for year $year is valid")
             } catch (e: Exception) {
                 log.error("Archived data for year $year failed to decode: ${e.message}", e)

@@ -2,7 +2,6 @@
 
 package org.jetbrains.kotlinconf
 
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.window.ComposeViewport
 import dev.zacsweers.metro.createGraphFactory
 import org.jetbrains.kotlinconf.di.WebAppGraph
@@ -35,8 +34,7 @@ fun main() {
         },
     )
 
-    @OptIn(ExperimentalComposeUiApi::class)
-    ComposeViewport {
+    ComposeViewport(configure = { enableBrowserWindowInsets = true }) {
         App(appGraph)
     }
 }
