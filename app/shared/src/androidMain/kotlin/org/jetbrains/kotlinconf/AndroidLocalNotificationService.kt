@@ -189,7 +189,7 @@ class AndroidLocalNotificationService(
 }
 
 @Inject
-@BroadcastReceiverKey(AlarmBroadcastReceiver::class)
+@BroadcastReceiverKey
 @ContributesIntoMap(AppScope::class, binding = binding<BroadcastReceiver>())
 class AlarmBroadcastReceiver(
     private val localNotificationService: LocalNotificationService

@@ -21,7 +21,7 @@ import org.jetbrains.kotlinconf.EXTRA_LOCAL_NOTIFICATION_ID
 import org.jetbrains.kotlinconf.PermissionHandler
 import org.jetbrains.kotlinconf.navigation.navigateByLocalNotificationId
 
-@ActivityKey(MainActivity::class)
+@ActivityKey
 @ContributesIntoMap(AppScope::class, binding = binding<Activity>())
 class MainActivity(
     private val appGraph: AndroidAppGraph,
