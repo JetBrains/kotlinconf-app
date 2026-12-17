@@ -1,7 +1,8 @@
-@file:OptIn(ExperimentalKotlinGradlePluginApi::class)
+@file:OptIn(ExperimentalKotlinGradlePluginApi::class, org.jetbrains.compose.ExperimentalComposeApi::class)
 
 import com.mikepenz.aboutlibraries.plugin.DuplicateMode
 import com.mikepenz.aboutlibraries.plugin.DuplicateRule
+import org.jetbrains.compose.dsl.RenderingBackend.Graphite
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -163,8 +164,13 @@ dependencies {
     androidRuntimeClasspath(libs.compose.ui.tooling)
 }
 
-compose.resources {
-    packageOfResClass = "org.jetbrains.kotlinconf.generated.resources"
+compose {
+    resources {
+        packageOfResClass = "org.jetbrains.kotlinconf.generated.resources"
+    }
+    ios {
+        renderingBackend = Graphite
+    }
 }
 
 aboutLibraries {
